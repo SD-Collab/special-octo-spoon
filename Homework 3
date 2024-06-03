@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE-edge">
+    <meta name="viewport" content="width-device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="fonts\noto-nono-fontfacekit\NotoMono-Regular-webfont.woff">
+    <style>
+        @font-face {
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            src: url("./fonts/NotCourierSans.otf") format("opentype");
+            src: url("./fonts/NotCourierSans-webfont.woff") format("woff");
+        }
+        html {
+            font-size: 2.5vh;
+            background-color: bisque;
+        }
+        h1 {
+            background: rgba(255, 255, 255, 0.586);
+            font-family:Arial, Helvetica, sans-serif;
+        }
+        
+
+        p {
+            font-size: small;
+            color: rgb(0, 0, 0);
+            background-color: rgb(255, 255, 255);
+            max-width: 100vw;
+            text-shadow: none;
+        }
+        mark {
+            background-color: rgb(220, 233, 234);
+        }
+
+        abbr {
+            border-bottom: 1px dotted grey;
+        }
+        
+        .code {
+            background-color: rgb(187, 205, 148);
+            border: solid 1px rgb(77, 49, 49);
+            box-shadow: 0 0 5px rgb(77, 49, 49);
+            max-width: 50vw;
+            margin: 0 auto;
+            font-family: monospace;
+            white-space: pre;
+            width: 50vw;
+        }
+        code {
+            display: block;
+            padding: 2em;
+            font-size: 1em;
+            background-color: rgb(187, 205, 100);
+        }
+    </style>
+</head>
+
+<body>
+    <h2 align ="center"> HTML Tutorial</h2>
+    <hr>
+    <h3 align = "center">What is HTML?</h3>
+    <p><b><strong>Hypertext Markup Language (HTML)</strong></b> <abbr title="Hypertext Markup Language"></abbr>is the standard markup language for creating web pages and web applications.</p>
+    <p>Web browsers receive <abbr>HTML</abbr> documents from a web server or from local storage and render the documents into
+        multimedia web pages. <abbr>HTML</abbr> describes the structure of a web page semantically and originally included cues
+        for the appearance of the document.</p>
+    <p><abbr>HTML</abbr> elements are the building blocks of <abbr>HTML</abbr> pages. With <abbr>HTML</abbr> constructs, images and other objects 
+        such as interactive forms may be embedded into the rendered page. <abbr>HTML</abbr>provides a means to create 
+        structured documents by denoting structural semantics for text such as headings, paragraphs, lists, links, 
+        quotes and other items. HTML elements are delineated by tags, written using angle brackets. Tags such as 
+        <mark>&it;img&gt;</mark> and <mark>&it;input&gt;</mark> directly introduce content into the page. Other tags such as <mark>&it;p&gt;</mark> surround and 
+        provide information about document text and may include other tags as sub-elements.Browsers do not 
+        display the <abbr>HTML</abbr> tags, but use them to interpret the content of the page.</p>
+        <hr>
+    <h3 align = "center">Markup</h3>
+    <p><p><abbr>HTML</abbr> markup consists of several key components, including those called tags (and <i>their attributes</i>),
+        character-based <i>data types</i>, <i>character references</i> and <i>entity references</i>. <abbr>HTML</abbr> tags most commonly come in
+        pairs like <mark>&it;h1&gt;</mark> and <mark>&it;/h1&gt;</mark> , although some represent empty elements and so are unpaired, for example <mark>&it;img&gt;</mark>.</p>
+        <p>The first tag in such a pair is the start tag, and the second is the end tag (they are also called <i>opening
+        tags</i> and <i>closing tags</i>).</p>
+    <p>Another important component is the HTML document type declaration, which triggers standards mode rendering.</p>
+        <p>The following is an example of the classic "Hello, World!" program:</p></p>
+    <hr class="underline">
+    <div class="code">
+        <pre>
+        <mark>
+            <code>
+                &it;!DOCTYPE html&gt;
+        &it;html &gt;
+        &it;head &gt;
+            &it;title&gt;This is a title&it;/title&gt;
+        &it;/head&gt;
+        &it;body&gt;
+            &it;p &gt;Hello world!&it;/p &gt;
+            &it;/body&gt;
+            &it;/html&gt;
+            </code>
+        </mark>
+        </pre>
+    </div>
+    <p style="color:#000000"> <span style="color: rgb(152, 0, 0);"></span> <> </> <strong>Tags</strong>: <mark>CodingScripting</mark> <mark>head</mark> <mark>HTML</mark> <mark>Introduction to HTML</mark> <mark>Landing</mark> <mark>Links sematics</mark> <mark>Structure Text</mark></p>
+</body>
+</html>
