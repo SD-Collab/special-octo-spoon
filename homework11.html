@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Генератор пословиц">
+    <title>Гененератор пословиц</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+</head>
+<body>          
+
+
+    <h2>Генератор пословиц</h2>
+    <div class="mb-3">
+        <label for="selectForm" class="form-label">Выберете какое у вас количество пословиц</label>
+        <select class="form-select" id="selectFormNoButton">
+            <option selected>Выберете количество пословиц</option>
+            <option value="5">Дайте 5 пословиц!</option>
+            <option value="10">Дайте 10 пословиц!</option>
+            <option value="15">Дайте 15 пословиц!</option>
+            <option value="20">Дайте 20 пословиц!</option>
+            <option value="25">Дайте 25 пословиц!</option>
+            <option value="30">Дайте 30 пословиц!</option>
+        </select>
+
+
+    <ul id="result"></ul>    
+    
+        <script>
+            proverbs = [
+                "Ум хорошо, а два лучше.",
+                "Ум — горячая штука.",
+                "Ум всё голова.",
+                "Умом Россию не понять.",
+                "Ум бережет, а глупость губит.",
+                "Ум в голову приходит.",
+                "Ум от ума не горит.",
+                "Умом нагружен, а волосы развеваются.",
+                "Умом обдумал, а ногами пошел.",
+                "Ум — сокровище, не пропадет без него и копье на ветру.",
+                "Ум — грех, а бес — мера.",
+                "Ум есть богатство.",
+                "Ум роднит народы.",
+                "Ум краток, да забот — бездна.",
+                "Ум не камень, взял и положил.",
+                "Ум не велит, а наставляет.",
+                "Ум с мерой, а глупость без меры.",
+                "Ум — сокол, глаз его — телескоп.",
+                "Ум — не конская морда, не разобьешь.",
+                "Ум — семь пядей во лбу.",
+                "Ум — не барсук, в нору не залезет.",
+                "Ум в голове, а не на ветру.",
+                "Ум греет душу, а глупость терпение.",
+                "Ум служит человеку, а глупость — хозяином.",
+                "Ум мил, да безумству хозяин.",
+                "Ум в труде, да наслаждение в праздности.",
+                "Ум глаза исправляет.",
+                "Ум человека не обманешь.",
+                "Ум на подобии огня — без сна не останешься.",
+                "Ум к уму приходит.",
+                "Ум с пользой тратит время.",
+                "Ум желание творит.",
+                "Ум общего дела дело.",
+                "Ум — друг, а воля — враг.",
+                "Ум — бесценное сокровище.",
+                "Ум тонок, да разум невелик.",
+                "Ум — враг бедности.",
+                "Ум — теремок, да не на прокол.",
+                "Ум силен, да не камень.",
+                "Ум рассудит, что сердце не посоветует.",
+                "Ум — подкова, а топор — ось.",
+                "Ум легче камня, да весомей золота.",
+                "Ум не вешать на гроздья.",
+                "Ум — не мешок, на плечи не вешай.",
+                "Ум — лучшая победа.",
+                "Ум — в суде велик, а в деле своем мал.",
+                "Ум голове краса.",
+                "Ум — сокровище, а глупость — нищета.",
+                "Ум человека — огонь, а глаза — масло.",
+                "Ум — путь, а дорога — конец.",
+                "Ум стоит денег.",
+                "Ум от смеха бьет в ладоши.",
+                "Ум — коза, к барскому плечу привыкает.",
+                "Ум — лезвие, а лень — ржавчина.",
+                "Ум на вершине — мир в руках.",
+            ]
+
+            variants = [
+                'кот',
+                'шеф',
+                'мозг',
+                'лес',
+                'фолк',
+                'код',
+                'рот',
+                'мёд',
+                'лук',
+                'лес',
+                'год',
+                'час',
+                'друг',
+                'жена',
+                'муж',
+                'айфон',
+                'работа',
+            ]
+            function generateProverb(variants, proverbs) {
+                let randomProverb = Math.floor(Math.random() * proverbs.length);
+                let randomVariant = Math.floor(Math.random() * variants.length);
+                let newProverb = proverbs[randomProverb].replace('Ум', variants[randomVariant]);
+                newProverb = newProverb[0].toUpperCase() + newProverb.slice(1);
+                proverbs.splice(randomProverb, 1);
+                return newProverb;
+            }
+            function generateMultipleProverbs(count, variants, proverbs) {
+                let proverbsList = [];
+
+                for (let i = 0; i < count && proverbs.length > 0; i++) {
+
+                    proverbsList.push(generateProverb(variants, proverbs));
+                }
+                return proverbsList;
+            }
+
+            function displayProverbs(proverbsList) {
+                let ulElement = document.getElementById('result');
+                ulElement.innerHTML = '';
+                for (let i = 0; i < proverbsList.length; i++) {
+                    let liElement = document.createElement('li');
+                    liElement.textContent = proverbsList[i];
+                    ulElement.appendChild(liElement);
+                }
+            }
+            function generateProverbsByFormInput() {
+
+                let count = document.getElementById('selectFormNoButton').value;
+                let proverbsList = generateMultipleProverbs(count, variants, proverbs);
+                displayProverbs(proverbsList);
+                console.log(proverbsList);
+            }
+            let selectFormNoButton = document.getElementById('selectFormNoButton');
+            selectFormNoButton.addEventListener('input', generateProverbsByFormInput);
+
+        </script>
+</body>
+
+</html>
+</body>
+</html>

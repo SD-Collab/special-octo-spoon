@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap 5 Прогноз погоды</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+
+    <style>
+        .container div {
+            border: 1px solid rgb(198, 218, 203);
+            border-radius: 1.5dvb;
+        }
+
+
+        .table-responsive {
+            display: none;
+            color: aqua;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="row">
+            <div class="col text-center mb-1">
+                <h1>Погода</h1>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col mb-1">
+                <input type="text" class="form-control" id="inputField" placeholder="Введите город, чтобы узнать о погоде">
+            </div>
+        </div>
+
+        <div class="row text-center">
+            <div class="col-xxl-6 col-12" id="currentWeatherMain"></div>
+            <div class="col-xxl-6 col-12">
+                <div class="accordion accordion-flush" id="accordionExample">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+ 
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                Текущая погода
+                            </button>
+                        </h2>
+
+                        <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body" id="accordionContentOne">
+                                Информация о текущей погоде
+                            </div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                Состояние воздуха
+                            </button>
+                        </h2>
+                        <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                            <div class="accordion-body" id="accordionContentTwo">
+                                Информация о состоянии воздуха
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Иконка</th>
+                                <th>Описание</th>
+                                <th>Температура</th>
+                                <th>Ощущается как</th>
+                                <th>Вероятность осадков</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+        crossorigin="anonymous"></script>
+
+    <script>
+
+        const apiKey = '23496c2a58b99648af590ee8a29c5348'
+        const units = 'metric'
+        const lang = 'ru'
+
+
+
+        function writeToLocalStorage(data) {
+            localStorage.setItem('city', data);
+        }
+
+
+        function readFromLocalStorage() {
+            return localStorage.getItem('city');
+        }
+
+
+
+        function getDataFromForm() {
+            value = document.querySelector('#inputField').value;
+
+            return value;
+        }
+
+
+        function printOnPage(data) {
+            document.querySelector('#result').textContent = data;
+        }
+
+        function printToForm(data) {
+            document.querySelector('#inputField').value = data;
+        }
+
+
+
+        async function fetchRequestAsync(url) {
+
+            let data = await fetch(url)
+
+            data = await data.json()
+            return data
+        }
+
+
+        function getCityCoordinates(city) {
+            let url = `http://api.openweathermap.org/geo/1.0/direct?q=${city}&appid=${apiKey}`
+            return fetchRequestAsync(url)
+        }
+
+
+        function getCityCoordinatesClearObj(rawCoordObj) {
+            let coordObj = {
+                lat: rawCoordObj[0].lat,
+                lon: rawCoordObj[0].lon
+            }
+            return coordObj
+        }
+
+
+        function getUrlsObj(coordObj) {
+            let urlsObj = {
+                currentWeather: `https://api.openweathermap.org/data/2.5/weather?lat=${coordObj.lat}&lon=${coordObj.lon}&appid=${apiKey}&units=${units}&lang=${lang}`,
+                forecastWeather: `https://api.openweathermap.org/data/2.5/forecast?lat=${coordObj.lat}&lon=${coordObj.lon}&appid=${apiKey}&units=${units}&lang=${lang}`,
+                airPollution: `http://api.openweathermap.org/data/2.5/air_pollution?lat=${coordObj.lat}&lon=${coordObj.lon}&appid=${apiKey}`
+            }
+            return urlsObj
+        }
+
+
+        async function getWeatherData(urlsObj) {
+            let responses = await Promise.all(
+                [
+                    fetchRequestAsync(urlsObj.currentWeather),
+                    fetchRequestAsync(urlsObj.forecastWeather),
+                    fetchRequestAsync(urlsObj.airPollution)
+                ]
+            );
+
+            return {
+                currentWeather: responses[0],
+                forecastWeather: responses[1],
+                airPollution: responses[2]
+            };
+        }
+
+
+
+        let accordionContentOne = document.querySelector('#accordionContentOne');
+        let accordionContentTwo = document.querySelector('#accordionContentTwo');
+      
+
+        function getIconUrl(iconId, size) {
+            if (size === 0) {
+                return `https://openweathermap.org/img/wn/${iconId}.png`
+            } else {
+                return `https://openweathermap.org/img/wn/${iconId}@${size}x.png`
+            }
+        }
+
+
+
+        function getPopString(pop) {
+
+            pop = new Number(pop);
+            return `${pop * 100}%`
+        }
+
+
+
+        function getClearCurrentWeatherObj(weatherData) {
+            let currentWeatherObj = {
+                currentWeather: weatherData.currentWeather.weather[0].description,
+                feelsLike: weatherData.currentWeather.main.feels_like,
+
+                icon: getIconUrl(weatherData.currentWeather.weather[0].icon, 4)
+            }
+            return currentWeatherObj
+        }
+
+
+
+        function printCurrentWeather(accordionContent, WeatherObj) {
+            accordionContent.innerHTML = '';
+            for (let key in WeatherObj) {
+                if (key === 'icon') {
+                    let img = document.createElement('img');
+                    img.src = WeatherObj[key];
+                    img.alt = 'Иконка погоды';
+                    accordionContent.append(img);
+                } else {
+                    let p = document.createElement('p');
+                    p.textContent = `${key}: ${WeatherObj[key]}`;
+                    accordionContent.append(p);
+                }
+            }
+        }
+
+
+
+        let currentWeatherMain = document.querySelector('#currentWeatherMain');
+        let tableBody = document.querySelector('tbody');
+
+
+
+
+
+
+        document.querySelector('#inputField').addEventListener('keydown', async function (event) {
+
+            if (event.key === 'Enter') {
+                let city = getDataFromForm();
+                let coordObj = getCityCoordinatesClearObj(await getCityCoordinates(city));
+                let urlsObj = getUrlsObj(coordObj);
+                let weatherData = await getWeatherData(urlsObj);
+
+                let currentWeatherObj = getClearCurrentWeatherObj(weatherData);
+                printCurrentWeather(currentWeatherMain, currentWeatherObj);
+                let forecastWeatherObj = getClearForecastWeatherObj(weatherData);
+                printForecastWeather(tableBody, forecastWeatherObj);
+
+                let clearDetailCurrentWeatherObj = getClearDetailCurrentWeatherObj(weatherData);
+                console.log(clearDetailCurrentWeatherObj);
+                printCurrentWeather(accordionContentOne, clearDetailCurrentWeatherObj);
+
+
+                let airPollutionRating = getAirPollutionRating(weatherData);
+                console.log(airPollutionRating);
+                printCurrentWeather(accordionContentTwo, airPollutionRating);
+            }
+        });
+
+
+
+
+        function getClearForecastWeatherObj(weatherData) {
+
+
+            resultForecastArray = [];
+
+            for (let i = 0; i < weatherData.forecastWeather.list.length; i++) {
+                let forecastWeatherObj = {
+                    date: weatherData.forecastWeather.list[i].dt_txt,
+                    icon: getIconUrl(weatherData.forecastWeather.list[i].weather[0].icon, 0),
+                    description: weatherData.forecastWeather.list[i].weather[0].description,
+                    temp: weatherData.forecastWeather.list[i].main.temp,
+                    feels_like: weatherData.forecastWeather.list[i].main.feels_like,
+                    pop: getPopString(weatherData.forecastWeather.list[i].pop)
+                }
+                resultForecastArray.push(forecastWeatherObj);
+            }
+
+            return resultForecastArray;
+        }
+
+
+
+        function getClearDetailCurrentWeatherObj(weatherData) {
+            let ClearDetailCurrentWeatherObj = {
+                currentWeather: weatherData.currentWeather.weather[0].description,
+                feelsLike: weatherData.currentWeather.main.feels_like,
+                windSpeed: weatherData.currentWeather.wind.speed,
+                visibility: weatherData.currentWeather.visibility,
+                pressure: weatherData.currentWeather.main.pressure,
+                humidity: weatherData.currentWeather.main.humidity,
+    
+            }
+            return ClearDetailCurrentWeatherObj
+        }
+        
+
+
+
+
+
+        function printForecastWeather(tableBody, forecastWeatherObj) {
+            tableBody.innerHTML = '';
+            document.querySelector('.table-responsive').style.display = 'block';
+
+            for (let i = 0; i < forecastWeatherObj.length; i++) {
+                let tr = document.createElement('tr');
+
+                for (let key in forecastWeatherObj[i]) {
+                    let td = document.createElement('td');
+                    if (key === 'icon') {
+                        let img = document.createElement('img');
+                        img.src = forecastWeatherObj[i][key];
+                        img.alt = 'Иконка погоды';
+                        td.append(img);
+                    } else {
+                        td.textContent = forecastWeatherObj[i][key];
+                    }
+                    tr.append(td);
+                }
+                tableBody.append(tr);
+            }
+        }
+
+
+        function getAirPollutionRating(weatherData) {
+            return {
+                airPollutionRating: weatherData.airPollution.list[0].main.aqi
+            }
+        }
+
+
+
+    </script>
+</body>
+
+</html>
