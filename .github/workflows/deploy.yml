@@ -1,0 +1,30 @@
+name: Django CI\
+   on:
+     push:
+       branches:
+         - master
+
+   jobs:
+     deploy:
+       runs-on: ubuntu-latest
+       steps:
+       - uses: actions/checkout@v2
+       - name: Set up Python
+         uses: actions/setup-python@v2
+         with:
+           python-version: '3.x'
+       - name: Install dependencies
+         run: |
+           python -m pip install --upgrade pip
+           pip install -r requirements.txt
+       - name: Run tests
+         run: |
+           python manage.py test
+       - name: Deploy to server
+         env:
+           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+           SERVER: user@your_server_ip
+         run: |
+           echo "$SSH_PRIVATE_KEY" > private_key
+           chmod 600 private_key
+           rsync -av -e "ssh -i private_key" --exclude='venv' . $SERVER:/path/to/your/project
